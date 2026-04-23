@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Темы уроков | Информатика 7 класс</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <header class="wrap">
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="lessons.html">Темы уроков</a>
+      <a href="quiz.html">Квиз</a>
+      <a href="games.html">Игры</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>📘 Темы уроков информатики (7 класс)</h1>
+    <p class="lead">Раздел построен по принципу: определение + пример + мини-задание для закрепления. Кликни на карточку — откроется полноценный урок.</p>
+    <section class="hero">
+    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1400&q=80" alt="Учеба с компьютерами">
+    </section>
+    <section class="grid" id="lessonsGrid"></section>
+  </main>
+
+  <footer class="wrap">
+    <p>Конкурсный проект: «Информатика 7 класс». Тема: компьютеры, смартфоны и цифровые технологии.</p>
+  </footer>
+
+  <div id="lessonModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Информация</h2>
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="lesson-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/lessons.js"></script>
+</body>
+</html>

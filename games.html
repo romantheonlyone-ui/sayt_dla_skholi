@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игры по информатике | 7 класс</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Дополнительные стили только для игр */
+    .game-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .game-tab {
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: rgba(16, 26, 48, 0.85);
+      transition: all 0.2s;
+    }
+    .game-tab.active {
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #061327;
+      border: none;
+    }
+    .game-area {
+      background: rgba(16, 26, 48, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .game-hidden { display: none; }
+    .game-visible { display: block; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 320px;
+      margin: 12px auto;
+    }
+    .cell {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      font-size: 44px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #0d1426;
+      color: #7ec6ff;
+    }
+    .cell:hover { background: #15203a; }
+    .game-status { margin: 12px 0 14px; color: var(--sub); font-weight: 600; }
+    .reset-btn {
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #061327;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .memory-stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      color: var(--sub);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .memory-card {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      background: linear-gradient(135deg, #325ca7, #4f8ce9);
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .memory-card.flipped {
+      background: #11203e;
+      border: 1px solid #69b8ff;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <header class="wrap">
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="lessons.html">Темы уроков</a>
+      <a href="quiz.html">Квиз</a>
+      <a href="games.html">Игры</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>🎮 Игровая лаборатория</h1>
+    <p class="lead">Тренируй алгоритмическое мышление: играй и развивай логику.</p>
+    <section class="hero">
+    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="Игровое пространство с компьютером">
+    </section>
+    <div class="game-selector">
+      <div class="game-tab active" data-game="tictactoe">❌ Крестики-нолики ⭕</div>
+      <div class="game-tab" data-game="memory">🎴 Найди пару</div>
+    </div>
+
+    <div class="game-area">
+      <div id="tictactoe" class="game-visible">
+        <div class="tic-tac-toe">
+          <div class="board" id="board"></div>
+          <div class="game-status" id="gameStatus">Ваш ход (X)</div>
+          <button class="reset-btn" id="resetTicTacToe">🔄 Новая игра</button>
+        </div>
+      </div>
+
+      <div id="memory" class="game-hidden">
+        <div class="memory-game">
+          <div class="memory-stats">
+            <span>📊 Ходов: <span id="movesCount">0</span></span>
+            <span>🎯 Найдено пар: <span id="matchedPairs">0</span>/8</span>
+          </div>
+          <div class="cards-grid" id="cardsGrid"></div>
+          <button class="reset-btn" id="resetMemory">🔄 Новая игра</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>Конкурсный проект: «Информатика 7 класс». Информатика = практика + логика + интерес.</p>
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

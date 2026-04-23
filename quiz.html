@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Квиз | Информатика 7 класс</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <header class="wrap">
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="lessons.html">Темы уроков</a>
+      <a href="quiz.html">Квиз</a>
+      <a href="games.html">Игры</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>🧠 Проверь себя: квиз по информатике</h1>
+    <p class="lead">Каждый раз — 3 случайных вопроса из банка. Пройди квиз, получи результат и попробуй снова!</p>
+
+    <div id="quizDynamicArea" class="quiz-container"></div>
+
+    <div class="button-group">
+      <button id="checkQuizBtn" class="btn-primary">✅ Проверить результат</button>
+      <button id="newQuizBtn" class="btn-secondary">🎲 Новый квиз (3 случайных вопроса)</button>
+    </div>
+
+    <div id="resultPanel" class="result-box" style="display: none;"></div>
+  </main>
+
+  <footer class="wrap">
+    <p>Конкурсный проект: «Информатика 7 класс». Квиз с генерацией новых вопросов — прокачай свои знания!</p>
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
